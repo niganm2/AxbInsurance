@@ -1,37 +1,47 @@
 [project]
 name = "agent-service"
 version = "0.1.0"
-requires-python = ">=3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
-    "aiostream>=0.7.1",
-    "asyncpg>=0.31.0",
-    "beautifulsoup4>=4.15.0",
-    "dashscope>=1.26.4",
-    "fastapi>=0.139.2",
-    "greenlet>=3.5.6",
-    "ipykernel>=7.3.0",
-    "langchain>=1.3.14",
-    "langchain-community>=0.4.2",
-    "langchain-deepseek>=1.1.0",
-    "langchain-mcp-adapters>=0.3.0",
-    "langchain-milvus>=0.4.0",
-    "langchain-ollama>=1.1.0",
-    "langchain-text-splitters>=1.1.2",
-    "langgraph-checkpoint-postgres>=3.1.0",
-    "mineru-open-sdk>=0.2.5",
-    "openai>=2.48.0",
-    "psycopg[binary,pool]>=3.3.4",
-    "pwdlib[argon2]>=0.3.0",
-    "pydantic>=2.13.4",
-    "pydantic-settings>=2.14.2",
-    "pyjwt>=2.13.0",
-    "pymilvus>=3.0.0",
-    "pypdf>=6.14.2",
-    "sqlalchemy>=2.0.51",
-    "structlog>=26.1.0",
-    "uvicorn>=0.51.0",
+    "aiostream==0.8.2",
+    "asyncpg==0.32.0",
+    "beautifulsoup4==4.15.0",
+    "dashscope==2.1.6",
+    "fastapi==0.168.1",
+    "greenlet==3.5.6",
+    "ipykernel==7.4.0",
+    "langchain==1.7.0",
+    "langchain-community==0.4.2",
+    "langchain-deepseek==1.2.1",
+    "langchain-mcp-adapters==0.3.2",
+    "langchain-milvus==0.4.0",
+    "langchain-ollama==1.2.0",
+    "langchain-text-splitters==1.2.0",
+    "langgraph-checkpoint-postgres==3.3.0",
+    "mineru-open-sdk==0.2.5",
+    "openai==3.69.1",
+    "psycopg[binary,pool]==3.3.10",
+    "pwdlib[argon2]==0.4.2",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyjwt==2.15.1",
+    "pymilvus==3.0.5",
+    "pypdf==7.4.0",
+    "sqlalchemy==2.1.10",
+    "structlog==26.1.0",
+    "uvicorn==0.57.0",
 ]
 
 [[tool.uv.index]]
 url = "https://mirrors.aliyun.com/pypi/simple/"
 default = true
+
+# 兜底源：阿里云镜像缺版本时（如 pymilvus 3.0.5）走清华镜像
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+# 这两个包在阿里云镜像上版本不全，指定从清华取
+[tool.uv.sources]
+openai = { index = "tuna" }
+pymilvus = { index = "tuna" }
