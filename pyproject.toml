@@ -45,3 +45,12 @@ url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 [tool.uv.sources]
 openai = { index = "tuna" }
 pymilvus = { index = "tuna" }
+
+# 间接依赖也锁回原始版本（uv add greenlet 时被顺带改动）
+[tool.uv]
+constraint-dependencies = [
+    "langgraph-checkpoint==4.4.0",
+    "sse-starlette==4.0.0",
+    "urllib3==2.8.1",
+    "platformdirs==4.15.1",
+]
