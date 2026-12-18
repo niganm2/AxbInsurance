@@ -6,6 +6,8 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
 from app.modules.product.router import router as product_router
+from app.modules.chat_thread.router import router as chat_thread_router
+
 
 # 日志配置
 configure_logging(settings.logging.level)
@@ -35,6 +37,8 @@ app = FastAPI(
 
 # 注册业务路由
 app.include_router(product_router)
+# 注册聊天会话路由
+app.include_router(chat_thread_router)
 
 
 # 测试接口,健康检查
