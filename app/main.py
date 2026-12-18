@@ -1,12 +1,14 @@
 from contextlib import asynccontextmanager
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
 from app.modules.product.router import router as product_router
 from app.modules.chat_thread.router import router as chat_thread_router
+from app.modules.chat_thread.exceptions import ChatThreadNotFoundError
 
 
 # 日志配置
@@ -39,6 +41,15 @@ app = FastAPI(
 app.include_router(product_router)
 # 注册聊天会话路由
 app.include_router(chat_thread_router)
+
+
+# 会话不存在或不属于当前用户 -> 404
+@app.exception_handler(ChatThreadNotFoundError)
+async def chat_thread_not_found(request: Request, exc: ChatThreadNotFoundError):
+    return JSONResponse(
+        status_code=404,
+        content={"detail": "会话不存在或不属于当前用户"},
+    )
 
 
 # 测试接口,健康检查

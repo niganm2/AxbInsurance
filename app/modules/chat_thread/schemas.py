@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 class ChatThreadCreate(BaseModel):
     """创建会话请求"""
@@ -16,6 +16,9 @@ class ChatThreadCreate(BaseModel):
 
 class ChatThreadResponse(BaseModel):
     """会话响应"""
+
+    # 允许从 SQLAlchemy ORM 对象读取属性
+    model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     title: str

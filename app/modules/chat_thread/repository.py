@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -24,3 +26,17 @@ class ChatThreadRepository:
             )
         )
         return list(result.all())
+
+    # 根据用户ID和会话ID获取会话
+    async def find_owned(
+            self,
+            thread_id: UUID,
+            user_id: int,
+    ) -> ChatThread | None:
+
+        return await self.session.scalar(
+            select(ChatThread).where(
+                ChatThread.id == thread_id,
+                ChatThread.user_id == user_id,
+            )
+        )
