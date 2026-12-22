@@ -8,6 +8,7 @@ from app.core.handlers import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.modules.chat_thread.router import router as chat_thread_router
 from app.modules.product.router import router as product_router
+from app.modules.chat.router import router as chat_router
 
 # 日志配置
 configure_logging(settings.logging.level)
@@ -21,16 +22,21 @@ async def lifespan(app: FastAPI):
     logger.info(f"【{settings.app.name}】应用启动中...")
     from app.infra.database import check_database, close_database
     from app.infra.checkpointer import init_checkpointer, close_checkpointer
+    from app.agents.insurance_advisor import init_insurance_agent
     try:
         # 1.导入数据库管理函数，完成初始化
         await check_database()
-        await init_checkpointer()
+        # 2.初始化 Checkpointer 连接池
+        checkpointer =await init_checkpointer()
+        # 3.初始化 agent,并将其保存在FastAPI的全局state中，一切进入FastAPI的请求都会共享这个State
+        app.state.agent = await init_insurance_agent(checkpointer)
         yield
     finally:
-        # 2.关闭数据库连接池
         logger.info("应用关闭中... ")
-        await close_checkpointer()
+        # 4.关闭数据库连接池
         await close_database()
+        # 5.关闭 Checkpointer 连接池
+        await close_checkpointer()
 
 
 # 初始化 FastAPI
@@ -42,7 +48,8 @@ app = FastAPI(
 
 # 注册全局异常处理器
 register_exception_handlers(app)
-
+# ai 会话路由
+app.include_router(chat_router)
 # 注册业务路由
 app.include_router(product_router)
 # 注册聊天会话路由

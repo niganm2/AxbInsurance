@@ -33,7 +33,6 @@ class ChatThreadRepository:
             thread_id: UUID,
             user_id: int,
     ) -> ChatThread | None:
-
         return await self.session.scalar(
             select(ChatThread).where(
                 ChatThread.id == thread_id,
@@ -44,3 +43,12 @@ class ChatThreadRepository:
     # 删除会话
     async def delete(self, thread: ChatThread) -> None:
         await self.session.delete(thread)
+
+    async def required_owner(self, user_id: int, id: UUID):
+        """校验指定会话是否属于指定用户"""
+        return await self.session.scalar(
+            select(ChatThread).where(
+                ChatThread.id == id,
+                ChatThread.user_id == user_id,
+            )
+        )

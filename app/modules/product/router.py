@@ -16,17 +16,43 @@ def get_product_service(session: AsyncSession = Depends(get_session)):
     yield service
 
 
-@router.get("", response_model=PageResponse[ProductResponse])
+@router.get(
+    "",
+    response_model=None,
+    responses={
+        200: {
+            "description": (
+                "未传 page/page_size 时返回产品数组 list[ProductResponse]（全量）；"
+                "传了任意一个时返回分页结构 PageResponse[ProductResponse]"
+            ),
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "oneOf": [
+                            PageResponse[ProductResponse].model_json_schema(),
+                            {"type": "array", "items": ProductResponse.model_json_schema()},
+                        ]
+                    }
+                }
+            },
+        }
+    },
+)
 async def list_products(
     category: str | None = None,
-    page: int = Query(1, ge=1),
-    page_size: int = Query(10, ge=1, le=100),
+    page: int | None = Query(None, ge=1),
+    page_size: int | None = Query(None, ge=1, le=100),
     service: ProductService = Depends(get_product_service),
-) -> PageResponse[ProductResponse]:
+) -> PageResponse[ProductResponse] | list[ProductResponse]:
+    # 1.首页场景：既没传 page 也没传 page_size → 返回裸数组（全量，不分页）
+    if page is None and page_size is None:
+        return await service.list_all_products(category=category)
+
+    # 2.分页场景：任一参数出现就走分页，缺省值兜底
     return await service.list_products(
         category=category,
-        page=page,
-        page_size=page_size,
+        page=page or 1,
+        page_size=page_size or 10,
     )
 
 

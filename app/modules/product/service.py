@@ -28,6 +28,11 @@ class ProductService:
             page_size=page_size,
         )
 
+    async def list_all_products(self, category: str | None = None) -> list[ProductResponse]:
+        """不分页返回全部产品（供首页一次性拉取，最大 100 条）"""
+        products = await self.repository.find_by_category(category, page=1, page_size=100)
+        return ProductResponse.from_list(products)
+
     async def list_candidates(
         self,
         categories: list[str],

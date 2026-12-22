@@ -21,6 +21,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "aiostream" },
+    { name = "annotated" },
     { name = "asyncpg" },
     { name = "beautifulsoup4" },
     { name = "dashscope" },
@@ -52,6 +53,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "aiostream", specifier = "==0.8.2" },
+    { name = "annotated", specifier = ">=0.0.2" },
     { name = "asyncpg", specifier = "==0.32.0" },
     { name = "beautifulsoup4", specifier = "==4.15.0" },
     { name = "dashscope", specifier = "==2.1.6" },
@@ -170,6 +172,15 @@ dependencies = [
 sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/5e/7f/290a5d55307768ab64b4479a16f0ba01c4361e5735cc8cd9b35d53d77d92/aiostream-0.8.2.tar.gz", hash = "sha256:c29eefe214fe2719c211e2e57d301b993eda915ef6f9a8fc4ff83ff657bf48fc", size = 47676, upload-time = "2026-11-15T17:30:31.368Z" }
 wheels = [
     { url = "https://pypi.tuna.tsinghua.edu.cn/packages/27/18/6801b0356030d8e4072ba1162880b195a6a130403ea2f3c094c3ad6bb06b/aiostream-0.8.2-py3-none-any.whl", hash = "sha256:a7a4421c565108024690981a81b27c8eec136f2111dac904b9dbed463449f631", size = 44285, upload-time = "2026-11-15T17:30:29.97Z" },
+]
+
+[[package]]
+name = "annotated"
+version = "0.0.2"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/da/54/26a73f158fca65bc14be01b25358c183f2939223e9d46b55124363dacd7d/annotated-0.0.2.tar.gz", hash = "sha256:a729257585dd88763a142405cb74fa0a9c5d0ff4f4d15ef376ed1cf86085a42d", size = 2956, upload-time = "2017-07-22T11:50:12.399Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/3e/ef/e985819b40d16ec4fb19dd45332b5154b2b5316df2a11910861388de29d6/annotated-0.0.2-py3-none-any.whl", hash = "sha256:14125fa5166d444da8d9f582014b00d9ae49eb00c459c0e42537105611ab8110", size = 5054, upload-time = "2017-07-22T11:50:10.695Z" },
 ]
 
 [[package]]
